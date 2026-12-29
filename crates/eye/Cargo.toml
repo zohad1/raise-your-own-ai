@@ -1,0 +1,9 @@
+[package]
+name = "eye"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+description = "Looks at a picture and says what the thing in the middle looks like, as 256 numbers"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
