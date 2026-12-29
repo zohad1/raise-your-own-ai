@@ -1,0 +1,13 @@
+{
+  "name": "@raise/eye",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/eye.ts",
+    "./files/*": "./files/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}
