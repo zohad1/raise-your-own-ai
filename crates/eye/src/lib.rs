@@ -1,4 +1,4 @@
-//! The eye of the creature. JavaScript writes a picture into the memory, calls `look`, and reads
+//! The eye of the creature. JavaScript writes a picture into the memory, calls `eye_look`, and reads
 //! the result. There is no generated code in between.
 
 pub mod attention;
@@ -28,7 +28,7 @@ thread_local! {
 
 /// Makes room for a file of this size, and says where to put it.
 #[unsafe(no_mangle)]
-pub extern "C" fn room_for_file(size: usize) -> *mut u8 {
+pub extern "C" fn eye_room_for_file(size: usize) -> *mut u8 {
     EYE.with_borrow_mut(|eye| {
         eye.file = vec![0; size];
         eye.file.as_mut_ptr()
@@ -37,7 +37,7 @@ pub extern "C" fn room_for_file(size: usize) -> *mut u8 {
 
 /// Reads the file. Gives 1 if it was fine. After that the file is not needed any more.
 #[unsafe(no_mangle)]
-pub extern "C" fn open() -> u32 {
+pub extern "C" fn eye_open() -> u32 {
     EYE.with_borrow_mut(|eye| {
         eye.net = Net::read(&std::mem::take(&mut eye.file));
         eye.pixels = vec![0; SIDE * SIDE * 4];
@@ -47,13 +47,13 @@ pub extern "C" fn open() -> u32 {
 
 /// Where the picture goes, as 160 × 160 pixels of four bytes.
 #[unsafe(no_mangle)]
-pub extern "C" fn pixels() -> *mut u8 {
+pub extern "C" fn eye_pixels() -> *mut u8 {
     EYE.with_borrow_mut(|eye| eye.pixels.as_mut_ptr())
 }
 
 /// Looks at the picture, and says where the result is.
 #[unsafe(no_mangle)]
-pub extern "C" fn look() -> *const f32 {
+pub extern "C" fn eye_look() -> *const f32 {
     EYE.with_borrow_mut(|eye| {
         if let Some(net) = &eye.net {
             let Sight { feature, weights, contrast } = attention::look(&net.run(&eye.pixels, SIDE));
