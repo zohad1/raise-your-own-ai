@@ -1,0 +1,52 @@
+.friends {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.words {
+  display: grid;
+  gap: 20px;
+}
+
+.words h1 {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+}
+
+.step {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding-top: 20px;
+  border-top: 2px solid var(--line);
+}
+
+.file {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.file input::file-selector-button {
+  min-height: 52px;
+  padding: 6px 24px;
+  margin-right: 16px;
+  font: inherit;
+  color: var(--light);
+  cursor: pointer;
+  background: var(--floor);
+  border: 0;
+  border-radius: 26px;
+}
+
+@media (max-width: 760px) {
+  .friends {
+    grid-template-columns: 1fr;
+  }
+
+  .friends > :last-child {
+    grid-row: 1;
+    width: 180px;
+  }
+}

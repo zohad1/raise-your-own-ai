@@ -1,6 +1,6 @@
 {
   "name": "raise-your-own-ai",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "A small creature that knows nothing. You show it things, say the word, and it learns, on your phone.",
   "license": "MIT",
