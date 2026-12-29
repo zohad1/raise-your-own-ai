@@ -76,29 +76,57 @@ describe('Mind', () => {
 });
 
 describe('Gaze', () => {
-  it('says a word once, and again when the thing comes back', () => {
-    const mind = new Mind([cup, key], centre);
-    const gaze = new Gaze();
+  /** Shows one thing for some pictures, and gives everything that the creature said. */
+  function watch(mind: Mind) {
+    const gaze = new Gaze<{ feature: Vector }>();
     const said: string[] = [];
-    const show = (seen: Vector, from: number, times: number) => {
+    let now = 0;
+    const show = (seen: Vector, times: number) => {
       for (let i = 0; i < times; i++) {
-        const one = gaze.see(seen, mind, from + i * 300);
-        if (one) said.push(one.text);
+        now += 300;
+        gaze.look({ feature: seen });
+        const guess = gaze.speak(mind, now);
+        if (guess) said.push(`${guess.word.text}${guess.sure ? '!' : '?'}`);
       }
     };
-    show(feature(1), 0, 20);
-    expect(said).toEqual(['cup']);
-    show(feature(2), 6000, 10);
-    expect(said).toEqual(['cup', 'key']);
-    show(feature(9), 9000, 10);
-    show(feature(2), 12_000, 10);
-    expect(said).toEqual(['cup', 'key', 'key']);
+    return { gaze, said, show };
+  }
+
+  it('says a word once, and again when the thing comes back', () => {
+    const { said, show } = watch(new Mind([cup, key], centre));
+    show(feature(1), 20);
+    expect(said).toEqual(['cup!']);
+    show(feature(2), 10);
+    expect(said).toEqual(['cup!', 'key!']);
+    show(feature(9), 10);
+    show(feature(2), 10);
+    expect(said).toEqual(['cup!', 'key!', 'key!']);
+  });
+
+  it('asks once when it is not sure, and only after a while', () => {
+    const { said, show } = watch(new Mind([cup], centre));
+    show(feature(9, 0.5, 1), 6);
+    expect(said).toEqual([]);
+    show(feature(9, 0.5, 1), 20);
+    expect(said).toEqual(['cup?']);
   });
 
   it('says nothing about something new', () => {
-    const gaze = new Gaze();
-    const mind = new Mind([cup], centre);
-    for (let i = 0; i < 10; i++) expect(gaze.see(feature(9), mind, i * 300)).toBeNull();
+    const { said, show } = watch(new Mind([cup], centre));
+    show(feature(9), 20);
+    expect(said).toEqual([]);
+  });
+
+  it('never mixes what is there with what was there before', () => {
+    const { gaze, show } = watch(new Mind([cup], centre));
+    show(feature(9), 10);
+    show(feature(1), 1);
+    expect(gaze.moment).toEqual([{ feature: feature(1) }]);
+    expect(gaze.steady).toBe(false);
+    show(feature(1), 5);
+    expect(gaze.steady).toBe(true);
+    gaze.blink();
+    expect(gaze.moment).toEqual([]);
   });
 });
 
