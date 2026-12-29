@@ -1,0 +1,160 @@
+@import "@fontsource-variable/baloo-bhaijaan-2/wght.css";
+
+/* A deep green room. All bright colours belong to the creature and to what it is shown. */
+:root {
+  --room: #0d5f57;
+  --floor: #0a4d47;
+  --line: #3d8a82;
+  --light: #f4fbf6;
+  --pale: #bfe0d8;
+  --ink: #14211f;
+  --sun: #ffcb47;
+  color-scheme: dark;
+  font:
+    500 18px / 1.45 "Baloo Bhaijaan 2 Variable",
+    "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--light);
+  background: var(--room);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+fieldset {
+  padding: 0;
+  margin: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input:not([type="file"], [type="range"]) {
+  width: 100%;
+  min-height: 54px;
+  padding: 6px 18px;
+  font-size: 1.15rem;
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+  border-radius: 16px;
+}
+
+:focus-visible {
+  outline: 4px solid var(--sun);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 6px 26px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--sun);
+  border: 0;
+  border-radius: 28px;
+}
+
+.button:hover {
+  background: #ffdb7e;
+}
+
+.button[data-plain] {
+  color: var(--light);
+  background: var(--floor);
+}
+
+.button[data-plain]:hover {
+  background: #073c37;
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.quiet {
+  min-height: 44px;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: none;
+  border: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.pale {
+  color: var(--pale);
+}
+
+.page {
+  width: min(100% - 40px, 960px);
+  padding-block: 24px 64px;
+  margin-inline: auto;
+}
+
+.top {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  padding-bottom: 28px;
+}
+
+.top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
