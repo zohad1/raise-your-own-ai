@@ -13,10 +13,10 @@ export interface Sight {
 
 interface Exports {
   memory: WebAssembly.Memory;
-  room_for_file(size: number): number;
-  open(): number;
-  pixels(): number;
-  look(): number;
+  eye_room_for_file(size: number): number;
+  eye_open(): number;
+  eye_pixels(): number;
+  eye_look(): number;
 }
 
 /** The eye, written in Rust. See crates/eye. */
@@ -30,17 +30,17 @@ export class Eye {
   static async open(code: BufferSource, file: Uint8Array): Promise<Eye> {
     const { instance } = await WebAssembly.instantiate(code);
     const eye = instance.exports as unknown as Exports;
-    const place = eye.room_for_file(file.length);
+    const place = eye.eye_room_for_file(file.length);
     new Uint8Array(eye.memory.buffer).set(file, place);
-    if (eye.open() !== 1) throw new Error('The file of the eye is damaged.');
+    if (eye.eye_open() !== 1) throw new Error('The file of the eye is damaged.');
     return new Eye(eye);
   }
 
   /** `pixels` are 160 × 160 times red, green, blue and one unused byte, as a canvas gives them. */
   look(pixels: ArrayLike<number>): Sight {
     if (pixels.length !== SIDE * SIDE * 4) throw new Error('The picture has the wrong size.');
-    new Uint8Array(this.#eye.memory.buffer).set(pixels, this.#eye.pixels());
-    const place = this.#eye.look();
+    new Uint8Array(this.#eye.memory.buffer).set(pixels, this.#eye.eye_pixels());
+    const place = this.#eye.eye_look();
     const seen = new Float32Array(this.#eye.memory.buffer, place, FEATURE + PLACES * PLACES);
     return { feature: seen.slice(0, FEATURE), weights: seen.slice(FEATURE) };
   }
