@@ -1,0 +1,32 @@
+{
+  "name": "raise-your-own-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small creature that knows nothing. You show it things, say the word, and it learns, on your phone.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "eye": "cargo build --release --target wasm32-unknown-unknown && node training/copy.ts",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "vitest run",
+    "measure": "node training/measure.ts",
+    "test:e2e": "npm run test:e2e -w apps/web"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
