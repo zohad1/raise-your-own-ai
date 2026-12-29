@@ -1,0 +1,10 @@
+{
+  "name": "Raise Your Own AI",
+  "short_name": "My AI",
+  "description": "A small creature that knows nothing until you teach it.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d5f57",
+  "theme_color": "#0d5f57",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
