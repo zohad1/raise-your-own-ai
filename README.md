@@ -69,6 +69,10 @@ npm run dev        # http://localhost:5173
 | `python training/things.py`, then `npm run measure` | Draws the test pictures, and prints the table above |
 | `npm run build && npm run test:e2e` | Raises a creature in Chrome, with a camera and a microphone that play a test signal |
 
+## Deploy
+
+One project on Vercel in the free plan, with `vercel.json` as it is. It has only files: no server, no keys, no database. Phones only open the camera on a page with `https`, which Vercel gives to every project.
+
 ## Licence
 
 [MIT](LICENSE). The numbers of the eye come from the ResNet-34 of [torchvision](https://github.com/pytorch/vision), trained on ImageNet and published under the BSD licence.
