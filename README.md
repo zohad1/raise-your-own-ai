@@ -5,6 +5,8 @@
 [![CI](https://github.com/zohad1/raise-your-own-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zohad1/raise-your-own-ai/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-0d5f57)](LICENSE)
 
+**Try it: [raise-your-own-ai.vercel.app](https://raise-your-own-ai.vercel.app)**
+
 ![An egg hatches. The creature is shown a cup and a duck, is told their names, and then says "Duck!" by itself](docs/images/demo.webp)
 
 ## Why
